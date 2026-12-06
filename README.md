@@ -1,46 +1,140 @@
 # Quorum
 
-**Raft consensus, tested the way FoundationDB and TigerBeetle test their databases.** A deterministic simulator injects partitions, crashes, packet loss and duplication. A Jepsen-style workload records every client operation. A linearizability checker proves or refutes that the system behaved like a single register. Every run replays exactly from its seed.
+**Raft, tested the way FoundationDB and TigerBeetle test their databases, plus a fuzzer that hunts for the bugs.**
 
-> Status: **MVP code, not yet run**. Next step: run the test suite, record the real bug-detection numbers, then iterate (see Roadmap).
+A deterministic simulator injects partitions, crashes, clock skew, packet loss and duplication. Every client operation is recorded Jepsen-style and checked for linearizability. Ghost-state invariants watch the whole cluster for protocol violations. A coverage-guided search over fault schedules finds failures that random testing misses, and delta debugging shrinks each failure to a minimal reproduction. Every run replays bit-for-bit from `(seed, config, schedule)`.
 
-## Why this is interesting
+![Quorum console: a stale_reads failure shrunk from 11 faults to 3. n4 still leads term 1 inside a minority partition while n1 leads term 7, and the reads n4 answers are the ones the checker blames](docs/console.png)
 
-Most Raft student projects stop at "leader election works". Quorum asks a harder question: *how would you know if it didn't?* It answers with the same three-part tooling production distributed databases use:
+## What is in it
 
 | Layer | What it does | File |
 |---|---|---|
-| Deterministic simulator | One seeded RNG drives latency, drops, duplication, timers, clients and faults, so any failure is replayable bit-for-bit | `quorum/sim.py` |
-| Raft | Election, log replication, Figure-8 commit rule, leader no-op, client sessions (exactly-once), crash/restart with persistent state | `quorum/raft.py` |
-| Nemesis + workload | Random partitions, leader isolation, minority crashes; clients do read/write/CAS and record timed-out ops as *indeterminate* | `quorum/workload.py` |
-| Linearizability checker | Wing–Gong / Lowe backtracking with memoisation (Porcupine-style), P-compositional per-key split | `quorum/checker.py` |
-| Online invariants | Election Safety, State Machine Safety checked at the moment they could break | `raft.py` |
-| Console | React app: swimlane timeline of roles, terms, crashes and partitions; client history with the operations the checker blames; seed hunting, a bug-mode sweep and a ⌘K palette | `web/` |
+| Deterministic simulator | Independent seeded RNG streams for network, timers and clients; per-node clocks that drift | `quorum/sim.py` |
+| Raft | Election with leader stickiness, log replication, the Figure 8 commit rule, leader no-op, client sessions (exactly-once), snapshots + InstallSnapshot, crash/restart with persistent state | `quorum/raft.py` |
+| Three read paths | Through the log; **ReadIndex** (heartbeat-confirmed leadership); **leader leases** bounded by clock drift | `raft.py` |
+| Fault schedules | Faults are data: partition, isolate, bridge, crash, restart, bounce, clock skew, and `crash_on` (crash right after a node sends a given message, like FoundationDB's BUGGIFY) | `quorum/nemesis.py` |
+| Workload | Clients do read / write / CAS with failover; timed-out ops are recorded as *indeterminate* | `quorum/workload.py` |
+| Linearizability checker | Wing & Gong / Lowe search with memoisation (Porcupine-style), split per key (P-compositionality) | `quorum/checker.py` |
+| Invariants | Election Safety, Leader Completeness, State Machine Safety, plus ghost checks: one vote per server per term, a committed entry is never truncated, no newer leader while a lease read is served | `raft.py` |
+| Bug search | Random vs swarm testing vs coverage-guided (AFL-style corpus, havoc mutations of schedules, AFLFast power schedule, lease-slack distance feedback) | `quorum/search.py` |
+| Shrinking | ddmin over the fault schedule, then a shorter run with fewer clients, keeping the same failure kind | `quorum/shrink.py` |
+| Scripted scenarios | An adversary that reacts to live roles: the Raft paper's Figure 8 | `quorum/scenarios.py` |
+| Console | React explorer (swimlanes, client history, blame, schedule, one-click shrink) and benchmark view | `web/` |
 
-### Injected-bug mode: proving the harness works
-A checker that never fails proves nothing. Quorum has three deliberately injectable bugs so you can show it catching each one:
+### Five injectable bugs, each a real Raft pitfall
 
-- `stale_reads`: the leader answers reads locally. A deposed leader in a minority partition returns stale data, and the checker catches it.
-- `forget_vote`: `votedFor` isn't persisted across crashes. This can give two leaders in one term, caught by the Election Safety check.
-- `commit_old_terms`: the Figure-8 rule is broken, so committed entries can be overwritten. This is caught by State Machine Safety and linearizability.
+| Bug | What is wrong | Caught by |
+|---|---|---|
+| `stale_reads` | leader answers reads locally, with no quorum check | linearizability |
+| `forget_vote` | `votedFor` is not persisted across a crash | vote-once ghost invariant, Election Safety |
+| `commit_old_terms` | leader counts replicas of entries from earlier terms (Figure 8) | Leader Completeness, committed-entry truncation |
+| `lease_no_margin` | lease length ignores clock drift | lease-exclusivity ghost invariant, linearizability |
+| `readindex_no_noop` | ReadIndex served before the new leader commits an entry in its term | linearizability |
 
+A harness that never fails proves nothing. These bugs show it catches each one, and the correct implementation passes the same runs with zero failures.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Sim["Deterministic simulator (one seed → one execution)"]
+    direction LR
+    RNG["RNG streams<br/>net · timers · clients"] --> NET["Network model<br/>latency · drop · dup · cut links"]
+    SCHED["Fault schedule<br/>(data)"] --> NEM["Nemesis<br/>partition · crash · skew · crash_on"]
+    CL["Clients<br/>read · write · CAS"] --> NET
+    NET <--> R["Raft nodes<br/>per-node clocks"]
+    NEM --> R
+    NEM --> NET
+  end
+  R --> INV["Online + ghost invariants"]
+  CL --> H["History<br/>invoke / return / indeterminate"]
+  H --> LIN["Linearizability<br/>per-key search"]
+  INV --> V{"Verdict"}
+  LIN --> V
+  R -. "coverage features" .-> S["Search<br/>random · swarm · guided"]
+  S -- "mutated schedules" --> SCHED
+  V -- "failing schedule" --> SH["Shrink (ddmin)"]
+  SH -- "minimal schedule" --> SCHED
 ```
-python -m quorum.run --matrix 500      # bug-detection matrix: mode × seeds × failing
-```
+
+## Results
+
+Generated by `python -m quorum.bench` (results in `results/bench.json`, 28 min on one CPU core). The console's Benchmark tab shows the same data, and every failing row opens its exact execution.
+
+![Benchmark view](docs/bench.png)
+
+**False positives: 0 in 900 runs** of correct Raft (300 random seeds on each read path: log, ReadIndex, lease).
+
+**Random seeds** (5 nodes, 6 s simulated, the seed's own uniform fault schedule):
+
+| mode | read path | failing / 300 | first failing seed | how it failed |
+|---|---|---|---|---|
+| correct Raft | ReadIndex, log, lease | **0 / 900** | — | — |
+| `stale_reads` | ReadIndex | 47 | 1 | non-linearizable |
+| `forget_vote` | ReadIndex | 2 | 52 | double vote |
+| `readindex_no_noop` | ReadIndex | 6 | 66 | non-linearizable |
+| `lease_no_margin` | lease | 0 | — | — |
+| `commit_old_terms` | ReadIndex, no no-op | 0 | — | — |
+
+**Hunting** (5 trials per strategy, budget 1,500 runs, 3 s runs): trials that found the bug, and the median number of runs to the first failure:
+
+| bug | random | swarm | coverage-guided |
+|---|---|---|---|
+| `stale_reads` | 5/5, median **2** | 5/5, median 11 | 5/5, median 7 |
+| `forget_vote` | 4/5, median 287 | 5/5, median **42** | 5/5, median 61 |
+| `readindex_no_noop` | 5/5, median 64 | 5/5, median 22 | 5/5, median **7** |
+| `lease_no_margin` | 1/5 (run 1,317) | 0/5 | 1/5 (run **72**) |
+| `commit_old_terms` | 0/5 | 0/5 | 0/5 |
+
+No single strategy wins everywhere:
+- `stale_reads` fails on almost any partition, so plain random search is fastest.
+- On bugs that need a rarer interleaving, a fault profile beats uniform faults: swarm is 7× faster than random on `forget_vote`, and guided is 9× faster on `readindex_no_noop`.
+- `lease_no_margin` was found in only 2 of 15 hunts. Guided found it at run 72 and random at run 1,317.
+- No search found Figure 8. The scripted scenario does: the buggy leader trips Leader Completeness, committed-entry truncation and State Machine Safety, while correct Raft survives the same seven steps.
+
+**Shrinking**: four reproductions went from 108 faults in total to 17 (84% removed):
+- `stale_reads`: 44 → 6
+- `forget_vote`: 15 → 3 faults, 120 → 26 operations
+- `lease_no_margin`: 5 → 2
+- `readindex_no_noop`: 44 → 6 faults, 66 → 34 operations
+
+Each needed 18–63 replays. A shrunk run can contain more operations than the original: with fewer faults, the cluster stays available longer.
+
+## Design notes
+
+- **Faults are data, randomness is split.** Network, timers and clients each draw from their own seeded stream, and faults come from an explicit schedule. Deleting one fault leaves every other random choice unchanged, so shrinking converges and mutations are local.
+- **Clocks drift.** Each node has a clock rate within `[1/(1+ρ), 1+ρ]`. Node timers run in local time. A correct lease lasts `E_min / (1+ρ)²`: in the worst case the leader's clock is slow and a follower's is fast.
+- **Leases need more than a margin.** Two less obvious requirements turned up while building them. Followers must refuse votes while they still hear from a leader (stickiness, Raft dissertation §4.2.3). A restarted server must also wait out one election timeout before voting, or it can vote against a lease it acked and then forgot.
+- **Why ghost invariants.** Client-visible symptoms need a second unlucky interleaving on top of the protocol fault. Under saturated vote faults, `forget_vote` showed up 4 times in 150 runs through Election Safety alone, and 131 times with the vote-once check. Lease bugs went from 1 to 30 in 150.
+- **Why a scripted Figure 8.** The leader no-op masks the Figure 8 bug, so it is hunted with the no-op off. Even then, triggering it takes about seven steps, each aimed at whichever node holds a role at that moment. That is a job for a reactive script, not a schedule search. The scenario is a regression test: the buggy leader is caught, and correct Raft survives the identical choreography.
 
 ## Quickstart
+
 ```bash
 pip install -e ".[ui,dev]"
-pytest -q
-python -m quorum.run --seed 7
-python -m quorum.run --sweep 500 --bug stale_reads
-cd web && npm ci && npm run build && cd ..   # React console (a single-file fallback UI ships in ui/)
-uvicorn server:app --reload            # http://localhost:8000
+pytest -q                                          # 14 tests
+python -m quorum.run --seed 7                      # one run, prints the verdict
+python -m quorum.run --matrix 200                  # every mode × 200 random seeds
+python -m quorum.run --hunt forget_vote --budget 600 --trials 3
+python -m quorum.run --shrink 16 --bug stale_reads
+python -m quorum.scenarios                         # Figure 8, buggy and correct
+python -m quorum.bench                             # full benchmark -> results/bench.json
+cd web && npm ci && npm run build && cd ..
+uvicorn server:app --port 8000                     # http://localhost:8000
 ```
 
 Dev mode: `uvicorn server:app --port 8000` plus `cd web && npm run dev` (Vite proxies `/api`).
 
-![Quorum console: a stale_reads seed, with the deposed leader's minority partition and the reads the checker blames](docs/console.png)
+### API
+
+| Endpoint | |
+|---|---|
+| `GET /api/run?seed&nodes&bug&reads&drop&nemesis&leader_noop` | one run with the seed's own schedule |
+| `POST /api/run` | replay with an explicit `schedule` (edited, found by search, or shrunk) |
+| `POST /api/shrink` | minimise a failing run |
+| `GET /api/scenario/figure8?bug=` | the scripted Figure 8 run |
+| `GET /api/sweep`, `GET /api/bench`, `GET /api/meta` | seed sweeps, benchmark results, enums |
 
 ## Console stack
 
@@ -48,53 +142,24 @@ Dev mode: `uvicorn server:app --port 8000` plus `cd web && npm run dev` (Vite pr
 |---|---|
 | App | React 19, TypeScript, Vite |
 | Styling and components | Tailwind CSS v4, shadcn/ui (Base UI primitives), lucide icons |
-| Data fetching and caching | TanStack Query (every seed is cached, so hunting and stepping back are instant) |
-| Swimlane timelines | visx (scales, axes, tooltips, responsive sizing) |
-| Charts | Recharts (bug sweep, message-rate sparkline) |
+| Data fetching and caching | TanStack Query (every run is cached, so stepping back is instant) |
+| Swimlane timelines | visx |
+| Charts | Recharts (coverage curves, bug sweep, message-rate sparkline) |
 | Tables | TanStack Table (per-key linearizability with expandable blame) |
-| Command palette | cmdk (⌘K) |
-| Motion | Motion (verdict transitions) |
-| Toasts | sonner |
-
-The console is a static build served by `server.py` with an SPA fallback. The API is unchanged, and if `web/dist` is missing the server falls back to `ui/index.html`.
-
-## Architecture
-```
-            seeded RNG ─────────────────────────────────────────┐
-                │                                               │
-  Clients ──► network model (latency/drop/dup/partition) ──► Raft nodes ──► KV state machine
-     │                         ▲                                │
-     │                      Nemesis (crash/restart/partition)   └─► online invariants
-     ▼
-  History (invoke, return | indeterminate) ──► per-key linearizability search ──► verdict + blame window
-```
+| Command palette, toasts, motion | cmdk (⌘K), sonner, Motion |
 
 ## Roadmap
-**Phase 1, MVP (this repo)**
-- [x] Raft core, simulator, nemesis, workload, checker, UI, tests
-- [ ] Run the tests and fill in the real numbers for the results table below
 
-**Phase 2, rigor**
-- [ ] Seed *shrinking*: find the shortest fault schedule that still fails (delta debugging)
-- [ ] Coverage-guided fault search (prefer schedules that reach new (role, term, commit) states), compared against random search
-- [ ] Clock-skew nemesis and leader leases (correct lease-based reads vs. the stale-read bug)
-- [ ] Membership changes (joint consensus) and snapshots / log compaction
-- [ ] Model-check a small configuration with a TLA+ spec and cross-validate the traces
+- [x] Raft core, simulator, workload, checker, console
+- [x] Snapshots, ReadIndex, leader leases with clock skew
+- [x] Fault schedules as data, shrinking, swarm and coverage-guided search, ghost invariants
+- [ ] PreVote, to stop partitioned servers inflating terms
+- [ ] Membership changes (joint consensus)
+- [ ] Model-check a small configuration with a TLA+ spec and cross-validate traces
+- [ ] Port the node to Rust behind a `Transport` trait, so the same simulator drives the real binary
 
-**Phase 3, real systems**
-- [ ] Port the node to Rust/Tokio behind a `Transport` trait, so the same simulator drives the real binary (FoundationDB-style "simulation is the production code")
-- [ ] Run the real binary under Jepsen-style network faults (tc/netem)
-- [ ] Write-up: *"How many seeds does it take? Measuring random vs. coverage-guided fault search on Raft bugs"*
+## Resume bullets
 
-## Results (fill in after the first run)
-| mode | seeds | failing | first failing seed | mean check time |
-|---|---|---|---|---|
-| correct | 500 | _ | _ | _ |
-| stale_reads | 500 | _ | _ | _ |
-| forget_vote | 500 | _ | _ | _ |
-| commit_old_terms | 500 | _ | _ | _ |
-
-## Resume bullets (draft; replace the X's with measured numbers)
-- Built **Quorum**, a Raft consensus implementation with **deterministic simulation testing** (seeded network partitions, crashes, packet loss and duplication) and a **Porcupine-style linearizability checker** with P-compositional per-key decomposition.
-- Validated the harness by injecting 3 classic consensus bugs (stale leader reads, unpersisted votes, Figure-8 commit violation). It detected each within X seeds, with 0 false positives across X fault-injected runs of the correct implementation.
-- Built a timeline debugger that visualizes roles, terms, partitions and the exact non-linearizable operations, with bit-exact replay from a single seed.
+- Built **Quorum**, a Raft implementation (snapshots, ReadIndex, clock-drift-bounded leader leases) with **FoundationDB-style deterministic simulation**: split RNG streams, per-node drifting clocks, and fault schedules as replayable data. A **Porcupine-style linearizability checker** and ghost-state invariants judge each run.
+- Injected 5 real Raft bugs and measured detection. Correct Raft had **0 false positives in 900 runs**. Swarm and coverage-guided search over fault schedules (AFL-style corpus, AFLFast power schedule, lease-slack distance feedback) found bugs **7–9× faster than random search** on the harder cases. The Figure 8 bug was reproduced by a reactive scripted scenario.
+- Added **delta-debugging shrinking** that cut failing fault schedules by **84%** (108 → 17 faults across 4 bugs), and a React console that replays any failure bit-for-bit and shows the reads the checker blames.

@@ -1,0 +1,4782 @@
+{
+ "generated": "2026-12-07 00:48",
+ "python": "3.12.6",
+ "params": {
+  "seeds": 300,
+  "budget": 1500,
+  "trials": 5,
+  "nodes": 5,
+  "hunt_ms": 3000
+ },
+ "matrix": [
+  {
+   "bug": "none",
+   "seeds": 300,
+   "failing": 0,
+   "first_failing_seed": null,
+   "by_kind": {},
+   "mean_check_ms": 3.27,
+   "reads": "readindex",
+   "nodes": 5,
+   "leader_noop": true
+  },
+  {
+   "bug": "stale_reads",
+   "seeds": 300,
+   "failing": 47,
+   "first_failing_seed": 1,
+   "by_kind": {
+    "non_linearizable": 47
+   },
+   "mean_check_ms": 3.55,
+   "reads": "readindex",
+   "nodes": 5,
+   "leader_noop": true
+  },
+  {
+   "bug": "forget_vote",
+   "seeds": 300,
+   "failing": 2,
+   "first_failing_seed": 52,
+   "by_kind": {
+    "double_vote": 2
+   },
+   "mean_check_ms": 1.9,
+   "reads": "readindex",
+   "nodes": 5,
+   "leader_noop": true
+  },
+  {
+   "bug": "commit_old_terms",
+   "seeds": 300,
+   "failing": 0,
+   "first_failing_seed": null,
+   "by_kind": {},
+   "mean_check_ms": 2.22,
+   "reads": "readindex",
+   "nodes": 5,
+   "leader_noop": false
+  },
+  {
+   "bug": "lease_no_margin",
+   "seeds": 300,
+   "failing": 0,
+   "first_failing_seed": null,
+   "by_kind": {},
+   "mean_check_ms": 2.47,
+   "reads": "lease",
+   "nodes": 5,
+   "leader_noop": true
+  },
+  {
+   "bug": "readindex_no_noop",
+   "seeds": 300,
+   "failing": 6,
+   "first_failing_seed": 66,
+   "by_kind": {
+    "non_linearizable": 6
+   },
+   "mean_check_ms": 2.03,
+   "reads": "readindex",
+   "nodes": 5,
+   "leader_noop": true
+  },
+  {
+   "bug": "none",
+   "seeds": 300,
+   "failing": 0,
+   "first_failing_seed": null,
+   "by_kind": {},
+   "mean_check_ms": 1.89,
+   "reads": "log",
+   "nodes": 5,
+   "leader_noop": true
+  },
+  {
+   "bug": "none",
+   "seeds": 300,
+   "failing": 0,
+   "first_failing_seed": null,
+   "by_kind": {},
+   "mean_check_ms": 2.24,
+   "reads": "lease",
+   "nodes": 5,
+   "leader_noop": true
+  }
+ ],
+ "hunts": [
+  {
+   "bug": "stale_reads",
+   "reads": "readindex",
+   "budget": 1500,
+   "trials": 5,
+   "strategies": {
+    "random": {
+     "found": 5,
+     "runs_to_failure": [
+      2,
+      8,
+      1,
+      15,
+      1
+     ],
+     "median_runs": 2,
+     "failures": [
+      "non_linearizable"
+     ],
+     "wall_s": 0.7,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 36.2
+      },
+      {
+       "run": 38,
+       "features": 70.2
+      },
+      {
+       "run": 75,
+       "features": 70.2
+      },
+      {
+       "run": 112,
+       "features": 70.2
+      },
+      {
+       "run": 149,
+       "features": 70.2
+      },
+      {
+       "run": 186,
+       "features": 70.2
+      },
+      {
+       "run": 223,
+       "features": 70.2
+      },
+      {
+       "run": 260,
+       "features": 70.2
+      },
+      {
+       "run": 297,
+       "features": 70.2
+      },
+      {
+       "run": 334,
+       "features": 70.2
+      },
+      {
+       "run": 371,
+       "features": 70.2
+      },
+      {
+       "run": 408,
+       "features": 70.2
+      },
+      {
+       "run": 445,
+       "features": 70.2
+      },
+      {
+       "run": 482,
+       "features": 70.2
+      },
+      {
+       "run": 519,
+       "features": 70.2
+      },
+      {
+       "run": 556,
+       "features": 70.2
+      },
+      {
+       "run": 593,
+       "features": 70.2
+      },
+      {
+       "run": 630,
+       "features": 70.2
+      },
+      {
+       "run": 667,
+       "features": 70.2
+      },
+      {
+       "run": 704,
+       "features": 70.2
+      },
+      {
+       "run": 741,
+       "features": 70.2
+      },
+      {
+       "run": 778,
+       "features": 70.2
+      },
+      {
+       "run": 815,
+       "features": 70.2
+      },
+      {
+       "run": 852,
+       "features": 70.2
+      },
+      {
+       "run": 889,
+       "features": 70.2
+      },
+      {
+       "run": 926,
+       "features": 70.2
+      },
+      {
+       "run": 963,
+       "features": 70.2
+      },
+      {
+       "run": 1000,
+       "features": 70.2
+      },
+      {
+       "run": 1037,
+       "features": 70.2
+      },
+      {
+       "run": 1074,
+       "features": 70.2
+      },
+      {
+       "run": 1111,
+       "features": 70.2
+      },
+      {
+       "run": 1148,
+       "features": 70.2
+      },
+      {
+       "run": 1185,
+       "features": 70.2
+      },
+      {
+       "run": 1222,
+       "features": 70.2
+      },
+      {
+       "run": 1259,
+       "features": 70.2
+      },
+      {
+       "run": 1296,
+       "features": 70.2
+      },
+      {
+       "run": 1333,
+       "features": 70.2
+      },
+      {
+       "run": 1370,
+       "features": 70.2
+      },
+      {
+       "run": 1407,
+       "features": 70.2
+      },
+      {
+       "run": 1444,
+       "features": 70.2
+      },
+      {
+       "run": 1481,
+       "features": 70.2
+      }
+     ],
+     "example": {
+      "seed": 1,
+      "schedule": [
+       {
+        "t": 624,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 1202,
+        "f": "crash",
+        "node": "n2"
+       },
+       {
+        "t": 1724,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n4"
+         ],
+         [
+          "n0",
+          "n2",
+          "n3"
+         ]
+        ]
+       },
+       {
+        "t": 2285,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 2968,
+        "f": "bounce",
+        "node": "n1",
+        "down": 400
+       }
+      ],
+      "failure": "non_linearizable"
+     }
+    },
+    "swarm": {
+     "found": 5,
+     "runs_to_failure": [
+      11,
+      11,
+      22,
+      6,
+      5
+     ],
+     "median_runs": 11,
+     "failures": [
+      "non_linearizable"
+     ],
+     "wall_s": 1.5,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 37.2
+      },
+      {
+       "run": 38,
+       "features": 145.2
+      },
+      {
+       "run": 75,
+       "features": 145.2
+      },
+      {
+       "run": 112,
+       "features": 145.2
+      },
+      {
+       "run": 149,
+       "features": 145.2
+      },
+      {
+       "run": 186,
+       "features": 145.2
+      },
+      {
+       "run": 223,
+       "features": 145.2
+      },
+      {
+       "run": 260,
+       "features": 145.2
+      },
+      {
+       "run": 297,
+       "features": 145.2
+      },
+      {
+       "run": 334,
+       "features": 145.2
+      },
+      {
+       "run": 371,
+       "features": 145.2
+      },
+      {
+       "run": 408,
+       "features": 145.2
+      },
+      {
+       "run": 445,
+       "features": 145.2
+      },
+      {
+       "run": 482,
+       "features": 145.2
+      },
+      {
+       "run": 519,
+       "features": 145.2
+      },
+      {
+       "run": 556,
+       "features": 145.2
+      },
+      {
+       "run": 593,
+       "features": 145.2
+      },
+      {
+       "run": 630,
+       "features": 145.2
+      },
+      {
+       "run": 667,
+       "features": 145.2
+      },
+      {
+       "run": 704,
+       "features": 145.2
+      },
+      {
+       "run": 741,
+       "features": 145.2
+      },
+      {
+       "run": 778,
+       "features": 145.2
+      },
+      {
+       "run": 815,
+       "features": 145.2
+      },
+      {
+       "run": 852,
+       "features": 145.2
+      },
+      {
+       "run": 889,
+       "features": 145.2
+      },
+      {
+       "run": 926,
+       "features": 145.2
+      },
+      {
+       "run": 963,
+       "features": 145.2
+      },
+      {
+       "run": 1000,
+       "features": 145.2
+      },
+      {
+       "run": 1037,
+       "features": 145.2
+      },
+      {
+       "run": 1074,
+       "features": 145.2
+      },
+      {
+       "run": 1111,
+       "features": 145.2
+      },
+      {
+       "run": 1148,
+       "features": 145.2
+      },
+      {
+       "run": 1185,
+       "features": 145.2
+      },
+      {
+       "run": 1222,
+       "features": 145.2
+      },
+      {
+       "run": 1259,
+       "features": 145.2
+      },
+      {
+       "run": 1296,
+       "features": 145.2
+      },
+      {
+       "run": 1333,
+       "features": 145.2
+      },
+      {
+       "run": 1370,
+       "features": 145.2
+      },
+      {
+       "run": 1407,
+       "features": 145.2
+      },
+      {
+       "run": 1444,
+       "features": 145.2
+      },
+      {
+       "run": 1481,
+       "features": 145.2
+      }
+     ],
+     "example": {
+      "seed": 250010,
+      "schedule": [
+       {
+        "t": 181,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n2"
+         ],
+         [
+          "n1",
+          "n3",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 363,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 777,
+        "f": "partition",
+        "groups": [
+         [
+          "n0"
+         ],
+         [
+          "n1",
+          "n2",
+          "n3",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 1076,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 1277,
+        "f": "bounce",
+        "node": "n1",
+        "down": 150
+       },
+       {
+        "t": 1718,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 2079,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "client_resp",
+        "down": 5
+       },
+       {
+        "t": 2526,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "vote_req",
+        "down": 5
+       },
+       {
+        "t": 2808,
+        "f": "bridge",
+        "bridge": "n0",
+        "sides": [
+         [
+          "n1",
+          "n4"
+         ],
+         [
+          "n2",
+          "n3"
+         ]
+        ]
+       }
+      ],
+      "failure": "non_linearizable"
+     }
+    },
+    "guided": {
+     "found": 5,
+     "runs_to_failure": [
+      2,
+      3,
+      7,
+      29,
+      9
+     ],
+     "median_runs": 7,
+     "failures": [
+      "non_linearizable"
+     ],
+     "wall_s": 2.6,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 40.0
+      },
+      {
+       "run": 38,
+       "features": 98.6
+      },
+      {
+       "run": 75,
+       "features": 98.6
+      },
+      {
+       "run": 112,
+       "features": 98.6
+      },
+      {
+       "run": 149,
+       "features": 98.6
+      },
+      {
+       "run": 186,
+       "features": 98.6
+      },
+      {
+       "run": 223,
+       "features": 98.6
+      },
+      {
+       "run": 260,
+       "features": 98.6
+      },
+      {
+       "run": 297,
+       "features": 98.6
+      },
+      {
+       "run": 334,
+       "features": 98.6
+      },
+      {
+       "run": 371,
+       "features": 98.6
+      },
+      {
+       "run": 408,
+       "features": 98.6
+      },
+      {
+       "run": 445,
+       "features": 98.6
+      },
+      {
+       "run": 482,
+       "features": 98.6
+      },
+      {
+       "run": 519,
+       "features": 98.6
+      },
+      {
+       "run": 556,
+       "features": 98.6
+      },
+      {
+       "run": 593,
+       "features": 98.6
+      },
+      {
+       "run": 630,
+       "features": 98.6
+      },
+      {
+       "run": 667,
+       "features": 98.6
+      },
+      {
+       "run": 704,
+       "features": 98.6
+      },
+      {
+       "run": 741,
+       "features": 98.6
+      },
+      {
+       "run": 778,
+       "features": 98.6
+      },
+      {
+       "run": 815,
+       "features": 98.6
+      },
+      {
+       "run": 852,
+       "features": 98.6
+      },
+      {
+       "run": 889,
+       "features": 98.6
+      },
+      {
+       "run": 926,
+       "features": 98.6
+      },
+      {
+       "run": 963,
+       "features": 98.6
+      },
+      {
+       "run": 1000,
+       "features": 98.6
+      },
+      {
+       "run": 1037,
+       "features": 98.6
+      },
+      {
+       "run": 1074,
+       "features": 98.6
+      },
+      {
+       "run": 1111,
+       "features": 98.6
+      },
+      {
+       "run": 1148,
+       "features": 98.6
+      },
+      {
+       "run": 1185,
+       "features": 98.6
+      },
+      {
+       "run": 1222,
+       "features": 98.6
+      },
+      {
+       "run": 1259,
+       "features": 98.6
+      },
+      {
+       "run": 1296,
+       "features": 98.6
+      },
+      {
+       "run": 1333,
+       "features": 98.6
+      },
+      {
+       "run": 1370,
+       "features": 98.6
+      },
+      {
+       "run": 1407,
+       "features": 98.6
+      },
+      {
+       "run": 1444,
+       "features": 98.6
+      },
+      {
+       "run": 1481,
+       "features": 98.6
+      }
+     ],
+     "example": {
+      "seed": 500001,
+      "schedule": [
+       {
+        "t": 72,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n1",
+          "n3"
+         ],
+         [
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 169,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 256,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "client_resp",
+        "down": 5
+       },
+       {
+        "t": 367,
+        "f": "crash_on",
+        "node": "n0",
+        "msg": "vote_req",
+        "down": 20
+       },
+       {
+        "t": 408,
+        "f": "partition",
+        "groups": [
+         [
+          "n2",
+          "n3"
+         ],
+         [
+          "n0",
+          "n1",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 485,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 572,
+        "f": "bounce",
+        "node": "n2",
+        "down": 150
+       },
+       {
+        "t": 649,
+        "f": "crash_on",
+        "node": "n3",
+        "msg": "client_resp",
+        "down": 150
+       },
+       {
+        "t": 754,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n3"
+         ],
+         [
+          "n0",
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 819,
+        "f": "skew",
+        "node": "n1",
+        "rate": 0.8
+       },
+       {
+        "t": 869,
+        "f": "isolate",
+        "node": "n3"
+       },
+       {
+        "t": 949,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 990,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 1041,
+        "f": "partition",
+        "groups": [
+         [
+          "n2",
+          "n4"
+         ],
+         [
+          "n0",
+          "n1",
+          "n3"
+         ]
+        ]
+       },
+       {
+        "t": 1109,
+        "f": "partition",
+        "groups": [
+         [
+          "n4"
+         ],
+         [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+         ]
+        ]
+       },
+       {
+        "t": 1142,
+        "f": "crash_on",
+        "node": "n2",
+        "msg": "append_resp",
+        "down": 20
+       },
+       {
+        "t": 1213,
+        "f": "bounce",
+        "node": "leader",
+        "down": 150
+       },
+       {
+        "t": 1257,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 1294,
+        "f": "crash_on",
+        "node": "n3",
+        "msg": "snapshot",
+        "down": 20
+       },
+       {
+        "t": 1370,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 1471,
+        "f": "skew",
+        "node": "leader",
+        "rate": 1.0
+       },
+       {
+        "t": 1570,
+        "f": "crash_on",
+        "node": "n2",
+        "msg": "vote_req",
+        "down": 20
+       },
+       {
+        "t": 1627,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 1697,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+         ],
+         [
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 1769,
+        "f": "bounce",
+        "node": "leader",
+        "down": 400
+       },
+       {
+        "t": 1810,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+         ],
+         [
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 1894,
+        "f": "bounce",
+        "node": "leader",
+        "down": 20
+       },
+       {
+        "t": 1941,
+        "f": "partition",
+        "groups": [
+         [
+          "n3",
+          "n4"
+         ],
+         [
+          "n0",
+          "n1",
+          "n2"
+         ]
+        ]
+       },
+       {
+        "t": 2015,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 2061,
+        "f": "bounce",
+        "node": "n0",
+        "down": 60
+       },
+       {
+        "t": 2099,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "vote_req",
+        "down": 5
+       },
+       {
+        "t": 2169,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n3"
+         ],
+         [
+          "n0",
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 2201,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "append",
+        "down": 1
+       },
+       {
+        "t": 2231,
+        "f": "bounce",
+        "node": "n3",
+        "down": 150
+       },
+       {
+        "t": 2276,
+        "f": "crash_on",
+        "node": "n4",
+        "msg": "snapshot",
+        "down": 150
+       },
+       {
+        "t": 2363,
+        "f": "skew",
+        "node": "n2",
+        "rate": 1.25
+       },
+       {
+        "t": 2413,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "append_resp",
+        "down": 5
+       },
+       {
+        "t": 2511,
+        "f": "bounce",
+        "node": "n2",
+        "down": 5
+       },
+       {
+        "t": 2593,
+        "f": "partition",
+        "groups": [
+         [
+          "n1"
+         ],
+         [
+          "n0",
+          "n2",
+          "n3",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 2637,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 2756,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 2821,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n3"
+         ],
+         [
+          "n0",
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 2913,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 2956,
+        "f": "bounce",
+        "node": "n3",
+        "down": 400
+       }
+      ],
+      "failure": "non_linearizable"
+     }
+    }
+   },
+   "config": {
+    "nodes": 5,
+    "duration_ms": 3000,
+    "reads": "readindex",
+    "leader_noop": true
+   }
+  },
+  {
+   "bug": "forget_vote",
+   "reads": "readindex",
+   "budget": 1500,
+   "trials": 5,
+   "strategies": {
+    "random": {
+     "found": 4,
+     "runs_to_failure": [
+      53,
+      306,
+      495,
+      null,
+      268
+     ],
+     "median_runs": 287.0,
+     "failures": [
+      "double_vote"
+     ],
+     "wall_s": 84.8,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 36.8
+      },
+      {
+       "run": 38,
+       "features": 162.0
+      },
+      {
+       "run": 75,
+       "features": 185.2
+      },
+      {
+       "run": 112,
+       "features": 188.2
+      },
+      {
+       "run": 149,
+       "features": 192.8
+      },
+      {
+       "run": 186,
+       "features": 194.6
+      },
+      {
+       "run": 223,
+       "features": 197.0
+      },
+      {
+       "run": 260,
+       "features": 198.0
+      },
+      {
+       "run": 297,
+       "features": 199.8
+      },
+      {
+       "run": 334,
+       "features": 201.8
+      },
+      {
+       "run": 371,
+       "features": 201.8
+      },
+      {
+       "run": 408,
+       "features": 202.4
+      },
+      {
+       "run": 445,
+       "features": 203.0
+      },
+      {
+       "run": 482,
+       "features": 203.2
+      },
+      {
+       "run": 519,
+       "features": 203.4
+      },
+      {
+       "run": 556,
+       "features": 203.4
+      },
+      {
+       "run": 593,
+       "features": 203.8
+      },
+      {
+       "run": 630,
+       "features": 204.0
+      },
+      {
+       "run": 667,
+       "features": 204.2
+      },
+      {
+       "run": 704,
+       "features": 204.2
+      },
+      {
+       "run": 741,
+       "features": 204.2
+      },
+      {
+       "run": 778,
+       "features": 204.2
+      },
+      {
+       "run": 815,
+       "features": 204.8
+      },
+      {
+       "run": 852,
+       "features": 204.8
+      },
+      {
+       "run": 889,
+       "features": 205.0
+      },
+      {
+       "run": 926,
+       "features": 205.0
+      },
+      {
+       "run": 963,
+       "features": 205.0
+      },
+      {
+       "run": 1000,
+       "features": 205.0
+      },
+      {
+       "run": 1037,
+       "features": 205.2
+      },
+      {
+       "run": 1074,
+       "features": 205.2
+      },
+      {
+       "run": 1111,
+       "features": 205.2
+      },
+      {
+       "run": 1148,
+       "features": 205.2
+      },
+      {
+       "run": 1185,
+       "features": 205.2
+      },
+      {
+       "run": 1222,
+       "features": 205.2
+      },
+      {
+       "run": 1259,
+       "features": 205.2
+      },
+      {
+       "run": 1296,
+       "features": 205.2
+      },
+      {
+       "run": 1333,
+       "features": 205.2
+      },
+      {
+       "run": 1370,
+       "features": 205.2
+      },
+      {
+       "run": 1407,
+       "features": 205.2
+      },
+      {
+       "run": 1444,
+       "features": 205.2
+      },
+      {
+       "run": 1481,
+       "features": 205.4
+      }
+     ],
+     "example": {
+      "seed": 52,
+      "schedule": [
+       {
+        "t": 320,
+        "f": "bridge",
+        "bridge": "n2",
+        "sides": [
+         [
+          "n0",
+          "n1"
+         ],
+         [
+          "n3",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 849,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n3",
+          "n4"
+         ],
+         [
+          "n1",
+          "n2"
+         ]
+        ]
+       },
+       {
+        "t": 1163,
+        "f": "bounce",
+        "node": "leader",
+        "down": 20
+       },
+       {
+        "t": 1548,
+        "f": "bounce",
+        "node": "n4",
+        "down": 400
+       },
+       {
+        "t": 1955,
+        "f": "isolate",
+        "node": "n3"
+       },
+       {
+        "t": 2584,
+        "f": "bounce",
+        "node": "n0",
+        "down": 400
+       },
+       {
+        "t": 2862,
+        "f": "partition",
+        "groups": [
+         [
+          "n2"
+         ],
+         [
+          "n0",
+          "n1",
+          "n3",
+          "n4"
+         ]
+        ]
+       }
+      ],
+      "failure": "double_vote"
+     }
+    },
+    "swarm": {
+     "found": 5,
+     "runs_to_failure": [
+      45,
+      203,
+      1,
+      42,
+      28
+     ],
+     "median_runs": 42,
+     "failures": [
+      "double_vote"
+     ],
+     "wall_s": 9.9,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 39.0
+      },
+      {
+       "run": 38,
+       "features": 173.6
+      },
+      {
+       "run": 75,
+       "features": 182.2
+      },
+      {
+       "run": 112,
+       "features": 183.0
+      },
+      {
+       "run": 149,
+       "features": 183.8
+      },
+      {
+       "run": 186,
+       "features": 184.2
+      },
+      {
+       "run": 223,
+       "features": 184.4
+      },
+      {
+       "run": 260,
+       "features": 184.4
+      },
+      {
+       "run": 297,
+       "features": 184.4
+      },
+      {
+       "run": 334,
+       "features": 184.4
+      },
+      {
+       "run": 371,
+       "features": 184.4
+      },
+      {
+       "run": 408,
+       "features": 184.4
+      },
+      {
+       "run": 445,
+       "features": 184.4
+      },
+      {
+       "run": 482,
+       "features": 184.4
+      },
+      {
+       "run": 519,
+       "features": 184.4
+      },
+      {
+       "run": 556,
+       "features": 184.4
+      },
+      {
+       "run": 593,
+       "features": 184.4
+      },
+      {
+       "run": 630,
+       "features": 184.4
+      },
+      {
+       "run": 667,
+       "features": 184.4
+      },
+      {
+       "run": 704,
+       "features": 184.4
+      },
+      {
+       "run": 741,
+       "features": 184.4
+      },
+      {
+       "run": 778,
+       "features": 184.4
+      },
+      {
+       "run": 815,
+       "features": 184.4
+      },
+      {
+       "run": 852,
+       "features": 184.4
+      },
+      {
+       "run": 889,
+       "features": 184.4
+      },
+      {
+       "run": 926,
+       "features": 184.4
+      },
+      {
+       "run": 963,
+       "features": 184.4
+      },
+      {
+       "run": 1000,
+       "features": 184.4
+      },
+      {
+       "run": 1037,
+       "features": 184.4
+      },
+      {
+       "run": 1074,
+       "features": 184.4
+      },
+      {
+       "run": 1111,
+       "features": 184.4
+      },
+      {
+       "run": 1148,
+       "features": 184.4
+      },
+      {
+       "run": 1185,
+       "features": 184.4
+      },
+      {
+       "run": 1222,
+       "features": 184.4
+      },
+      {
+       "run": 1259,
+       "features": 184.4
+      },
+      {
+       "run": 1296,
+       "features": 184.4
+      },
+      {
+       "run": 1333,
+       "features": 184.4
+      },
+      {
+       "run": 1370,
+       "features": 184.4
+      },
+      {
+       "run": 1407,
+       "features": 184.4
+      },
+      {
+       "run": 1444,
+       "features": 184.4
+      },
+      {
+       "run": 1481,
+       "features": 184.4
+      }
+     ],
+     "example": {
+      "seed": 250044,
+      "schedule": [
+       {
+        "t": 109,
+        "f": "bridge",
+        "bridge": "n0",
+        "sides": [
+         [
+          "n3",
+          "n4"
+         ],
+         [
+          "n1",
+          "n2"
+         ]
+        ]
+       },
+       {
+        "t": 274,
+        "f": "crash_on",
+        "node": "n3",
+        "msg": "client_resp",
+        "down": 20
+       },
+       {
+        "t": 439,
+        "f": "bounce",
+        "node": "n1",
+        "down": 400
+       },
+       {
+        "t": 616,
+        "f": "skew",
+        "node": "n3",
+        "rate": 0.6667
+       },
+       {
+        "t": 824,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "client_resp",
+        "down": 20
+       },
+       {
+        "t": 993,
+        "f": "bounce",
+        "node": "n0",
+        "down": 20
+       },
+       {
+        "t": 1166,
+        "f": "bounce",
+        "node": "n4",
+        "down": 20
+       },
+       {
+        "t": 1402,
+        "f": "crash_on",
+        "node": "n4",
+        "msg": "vote_req",
+        "down": 150
+       },
+       {
+        "t": 1575,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "vote_resp",
+        "down": 5
+       },
+       {
+        "t": 1706,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 1819,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 2001,
+        "f": "bridge",
+        "bridge": "n4",
+        "sides": [
+         [
+          "n0",
+          "n2"
+         ],
+         [
+          "n1",
+          "n3"
+         ]
+        ]
+       },
+       {
+        "t": 2092,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 2286,
+        "f": "bounce",
+        "node": "leader",
+        "down": 150
+       },
+       {
+        "t": 2531,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 2718,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 2924,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "append_resp",
+        "down": 1
+       }
+      ],
+      "failure": "double_vote"
+     }
+    },
+    "guided": {
+     "found": 5,
+     "runs_to_failure": [
+      148,
+      27,
+      184,
+      54,
+      61
+     ],
+     "median_runs": 61,
+     "failures": [
+      "double_vote"
+     ],
+     "wall_s": 12.4,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 40.0
+      },
+      {
+       "run": 38,
+       "features": 168.2
+      },
+      {
+       "run": 75,
+       "features": 184.4
+      },
+      {
+       "run": 112,
+       "features": 192.8
+      },
+      {
+       "run": 149,
+       "features": 194.8
+      },
+      {
+       "run": 186,
+       "features": 194.8
+      },
+      {
+       "run": 223,
+       "features": 194.8
+      },
+      {
+       "run": 260,
+       "features": 194.8
+      },
+      {
+       "run": 297,
+       "features": 194.8
+      },
+      {
+       "run": 334,
+       "features": 194.8
+      },
+      {
+       "run": 371,
+       "features": 194.8
+      },
+      {
+       "run": 408,
+       "features": 194.8
+      },
+      {
+       "run": 445,
+       "features": 194.8
+      },
+      {
+       "run": 482,
+       "features": 194.8
+      },
+      {
+       "run": 519,
+       "features": 194.8
+      },
+      {
+       "run": 556,
+       "features": 194.8
+      },
+      {
+       "run": 593,
+       "features": 194.8
+      },
+      {
+       "run": 630,
+       "features": 194.8
+      },
+      {
+       "run": 667,
+       "features": 194.8
+      },
+      {
+       "run": 704,
+       "features": 194.8
+      },
+      {
+       "run": 741,
+       "features": 194.8
+      },
+      {
+       "run": 778,
+       "features": 194.8
+      },
+      {
+       "run": 815,
+       "features": 194.8
+      },
+      {
+       "run": 852,
+       "features": 194.8
+      },
+      {
+       "run": 889,
+       "features": 194.8
+      },
+      {
+       "run": 926,
+       "features": 194.8
+      },
+      {
+       "run": 963,
+       "features": 194.8
+      },
+      {
+       "run": 1000,
+       "features": 194.8
+      },
+      {
+       "run": 1037,
+       "features": 194.8
+      },
+      {
+       "run": 1074,
+       "features": 194.8
+      },
+      {
+       "run": 1111,
+       "features": 194.8
+      },
+      {
+       "run": 1148,
+       "features": 194.8
+      },
+      {
+       "run": 1185,
+       "features": 194.8
+      },
+      {
+       "run": 1222,
+       "features": 194.8
+      },
+      {
+       "run": 1259,
+       "features": 194.8
+      },
+      {
+       "run": 1296,
+       "features": 194.8
+      },
+      {
+       "run": 1333,
+       "features": 194.8
+      },
+      {
+       "run": 1370,
+       "features": 194.8
+      },
+      {
+       "run": 1407,
+       "features": 194.8
+      },
+      {
+       "run": 1444,
+       "features": 194.8
+      },
+      {
+       "run": 1481,
+       "features": 194.8
+      }
+     ],
+     "example": {
+      "seed": 499511131,
+      "schedule": [
+       {
+        "t": 425,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 652,
+        "f": "crash",
+        "node": "n4"
+       },
+       {
+        "t": 867,
+        "f": "crash_on",
+        "node": "n0",
+        "msg": "vote_resp",
+        "down": 1
+       },
+       {
+        "t": 971,
+        "f": "bounce",
+        "node": "leader",
+        "down": 400
+       },
+       {
+        "t": 1123,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 1306,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "vote_req",
+        "down": 150
+       },
+       {
+        "t": 1522,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 1738,
+        "f": "crash",
+        "node": "n2"
+       },
+       {
+        "t": 1821,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "client_resp",
+        "down": 20
+       },
+       {
+        "t": 1840,
+        "f": "crash_on",
+        "node": "n3",
+        "msg": "snapshot",
+        "down": 20
+       },
+       {
+        "t": 2073,
+        "f": "crash_on",
+        "node": "n3",
+        "msg": "vote_resp",
+        "down": 5
+       },
+       {
+        "t": 2415,
+        "f": "bounce",
+        "node": "n2",
+        "down": 400
+       },
+       {
+        "t": 2577,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "snapshot",
+        "down": 1
+       },
+       {
+        "t": 2751,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 2952,
+        "f": "heal"
+       }
+      ],
+      "failure": "double_vote"
+     }
+    }
+   },
+   "config": {
+    "nodes": 5,
+    "duration_ms": 3000,
+    "reads": "readindex",
+    "leader_noop": true
+   }
+  },
+  {
+   "bug": "commit_old_terms",
+   "reads": "readindex",
+   "budget": 1500,
+   "trials": 5,
+   "strategies": {
+    "random": {
+     "found": 0,
+     "runs_to_failure": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "median_runs": null,
+     "failures": [],
+     "wall_s": 252.8,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 37.4
+      },
+      {
+       "run": 38,
+       "features": 166.4
+      },
+      {
+       "run": 75,
+       "features": 192.8
+      },
+      {
+       "run": 112,
+       "features": 198.6
+      },
+      {
+       "run": 149,
+       "features": 204.8
+      },
+      {
+       "run": 186,
+       "features": 206.6
+      },
+      {
+       "run": 223,
+       "features": 211.2
+      },
+      {
+       "run": 260,
+       "features": 212.2
+      },
+      {
+       "run": 297,
+       "features": 213.8
+      },
+      {
+       "run": 334,
+       "features": 215.8
+      },
+      {
+       "run": 371,
+       "features": 216.8
+      },
+      {
+       "run": 408,
+       "features": 218.8
+      },
+      {
+       "run": 445,
+       "features": 221.0
+      },
+      {
+       "run": 482,
+       "features": 222.2
+      },
+      {
+       "run": 519,
+       "features": 223.0
+      },
+      {
+       "run": 556,
+       "features": 223.6
+      },
+      {
+       "run": 593,
+       "features": 224.8
+      },
+      {
+       "run": 630,
+       "features": 226.0
+      },
+      {
+       "run": 667,
+       "features": 227.0
+      },
+      {
+       "run": 704,
+       "features": 228.2
+      },
+      {
+       "run": 741,
+       "features": 228.6
+      },
+      {
+       "run": 778,
+       "features": 229.0
+      },
+      {
+       "run": 815,
+       "features": 231.2
+      },
+      {
+       "run": 852,
+       "features": 231.8
+      },
+      {
+       "run": 889,
+       "features": 232.2
+      },
+      {
+       "run": 926,
+       "features": 232.2
+      },
+      {
+       "run": 963,
+       "features": 232.4
+      },
+      {
+       "run": 1000,
+       "features": 232.8
+      },
+      {
+       "run": 1037,
+       "features": 232.8
+      },
+      {
+       "run": 1074,
+       "features": 232.8
+      },
+      {
+       "run": 1111,
+       "features": 233.0
+      },
+      {
+       "run": 1148,
+       "features": 233.4
+      },
+      {
+       "run": 1185,
+       "features": 233.6
+      },
+      {
+       "run": 1222,
+       "features": 234.0
+      },
+      {
+       "run": 1259,
+       "features": 234.2
+      },
+      {
+       "run": 1296,
+       "features": 234.4
+      },
+      {
+       "run": 1333,
+       "features": 235.0
+      },
+      {
+       "run": 1370,
+       "features": 235.2
+      },
+      {
+       "run": 1407,
+       "features": 235.4
+      },
+      {
+       "run": 1444,
+       "features": 235.6
+      },
+      {
+       "run": 1481,
+       "features": 235.6
+      }
+     ],
+     "example": null
+    },
+    "swarm": {
+     "found": 0,
+     "runs_to_failure": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "median_runs": null,
+     "failures": [],
+     "wall_s": 298.8,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 37.2
+      },
+      {
+       "run": 38,
+       "features": 211.8
+      },
+      {
+       "run": 75,
+       "features": 235.2
+      },
+      {
+       "run": 112,
+       "features": 242.2
+      },
+      {
+       "run": 149,
+       "features": 244.6
+      },
+      {
+       "run": 186,
+       "features": 246.8
+      },
+      {
+       "run": 223,
+       "features": 248.6
+      },
+      {
+       "run": 260,
+       "features": 249.8
+      },
+      {
+       "run": 297,
+       "features": 251.6
+      },
+      {
+       "run": 334,
+       "features": 251.8
+      },
+      {
+       "run": 371,
+       "features": 251.8
+      },
+      {
+       "run": 408,
+       "features": 252.2
+      },
+      {
+       "run": 445,
+       "features": 252.4
+      },
+      {
+       "run": 482,
+       "features": 252.6
+      },
+      {
+       "run": 519,
+       "features": 252.8
+      },
+      {
+       "run": 556,
+       "features": 253.0
+      },
+      {
+       "run": 593,
+       "features": 253.2
+      },
+      {
+       "run": 630,
+       "features": 253.4
+      },
+      {
+       "run": 667,
+       "features": 253.4
+      },
+      {
+       "run": 704,
+       "features": 253.6
+      },
+      {
+       "run": 741,
+       "features": 253.6
+      },
+      {
+       "run": 778,
+       "features": 253.8
+      },
+      {
+       "run": 815,
+       "features": 253.8
+      },
+      {
+       "run": 852,
+       "features": 253.8
+      },
+      {
+       "run": 889,
+       "features": 253.8
+      },
+      {
+       "run": 926,
+       "features": 253.8
+      },
+      {
+       "run": 963,
+       "features": 253.8
+      },
+      {
+       "run": 1000,
+       "features": 253.8
+      },
+      {
+       "run": 1037,
+       "features": 253.8
+      },
+      {
+       "run": 1074,
+       "features": 253.8
+      },
+      {
+       "run": 1111,
+       "features": 253.8
+      },
+      {
+       "run": 1148,
+       "features": 253.8
+      },
+      {
+       "run": 1185,
+       "features": 253.8
+      },
+      {
+       "run": 1222,
+       "features": 254.0
+      },
+      {
+       "run": 1259,
+       "features": 254.0
+      },
+      {
+       "run": 1296,
+       "features": 254.0
+      },
+      {
+       "run": 1333,
+       "features": 254.0
+      },
+      {
+       "run": 1370,
+       "features": 254.0
+      },
+      {
+       "run": 1407,
+       "features": 254.0
+      },
+      {
+       "run": 1444,
+       "features": 254.0
+      },
+      {
+       "run": 1481,
+       "features": 254.0
+      }
+     ],
+     "example": null
+    },
+    "guided": {
+     "found": 0,
+     "runs_to_failure": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "median_runs": null,
+     "failures": [],
+     "wall_s": 247.1,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 40.2
+      },
+      {
+       "run": 38,
+       "features": 174.6
+      },
+      {
+       "run": 75,
+       "features": 204.8
+      },
+      {
+       "run": 112,
+       "features": 219.0
+      },
+      {
+       "run": 149,
+       "features": 227.0
+      },
+      {
+       "run": 186,
+       "features": 234.4
+      },
+      {
+       "run": 223,
+       "features": 237.8
+      },
+      {
+       "run": 260,
+       "features": 240.6
+      },
+      {
+       "run": 297,
+       "features": 242.8
+      },
+      {
+       "run": 334,
+       "features": 244.6
+      },
+      {
+       "run": 371,
+       "features": 245.2
+      },
+      {
+       "run": 408,
+       "features": 245.8
+      },
+      {
+       "run": 445,
+       "features": 246.2
+      },
+      {
+       "run": 482,
+       "features": 247.4
+      },
+      {
+       "run": 519,
+       "features": 248.2
+      },
+      {
+       "run": 556,
+       "features": 248.4
+      },
+      {
+       "run": 593,
+       "features": 249.4
+      },
+      {
+       "run": 630,
+       "features": 250.0
+      },
+      {
+       "run": 667,
+       "features": 250.8
+      },
+      {
+       "run": 704,
+       "features": 251.2
+      },
+      {
+       "run": 741,
+       "features": 251.4
+      },
+      {
+       "run": 778,
+       "features": 251.8
+      },
+      {
+       "run": 815,
+       "features": 252.0
+      },
+      {
+       "run": 852,
+       "features": 252.4
+      },
+      {
+       "run": 889,
+       "features": 252.4
+      },
+      {
+       "run": 926,
+       "features": 252.6
+      },
+      {
+       "run": 963,
+       "features": 252.8
+      },
+      {
+       "run": 1000,
+       "features": 253.0
+      },
+      {
+       "run": 1037,
+       "features": 253.2
+      },
+      {
+       "run": 1074,
+       "features": 253.2
+      },
+      {
+       "run": 1111,
+       "features": 253.4
+      },
+      {
+       "run": 1148,
+       "features": 253.8
+      },
+      {
+       "run": 1185,
+       "features": 253.8
+      },
+      {
+       "run": 1222,
+       "features": 253.8
+      },
+      {
+       "run": 1259,
+       "features": 254.0
+      },
+      {
+       "run": 1296,
+       "features": 254.0
+      },
+      {
+       "run": 1333,
+       "features": 254.0
+      },
+      {
+       "run": 1370,
+       "features": 254.0
+      },
+      {
+       "run": 1407,
+       "features": 254.0
+      },
+      {
+       "run": 1444,
+       "features": 254.0
+      },
+      {
+       "run": 1481,
+       "features": 254.0
+      }
+     ],
+     "example": null
+    }
+   },
+   "config": {
+    "nodes": 5,
+    "duration_ms": 3000,
+    "reads": "readindex",
+    "leader_noop": false
+   }
+  },
+  {
+   "bug": "lease_no_margin",
+   "reads": "lease",
+   "budget": 1500,
+   "trials": 5,
+   "strategies": {
+    "random": {
+     "found": 1,
+     "runs_to_failure": [
+      null,
+      1317,
+      null,
+      null,
+      null
+     ],
+     "median_runs": 1317,
+     "failures": [
+      "lease_overlap"
+     ],
+     "wall_s": 227.5,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 38.0
+      },
+      {
+       "run": 38,
+       "features": 164.8
+      },
+      {
+       "run": 75,
+       "features": 191.2
+      },
+      {
+       "run": 112,
+       "features": 197.2
+      },
+      {
+       "run": 149,
+       "features": 204.2
+      },
+      {
+       "run": 186,
+       "features": 206.0
+      },
+      {
+       "run": 223,
+       "features": 210.0
+      },
+      {
+       "run": 260,
+       "features": 212.0
+      },
+      {
+       "run": 297,
+       "features": 213.4
+      },
+      {
+       "run": 334,
+       "features": 215.6
+      },
+      {
+       "run": 371,
+       "features": 216.4
+      },
+      {
+       "run": 408,
+       "features": 217.6
+      },
+      {
+       "run": 445,
+       "features": 219.8
+      },
+      {
+       "run": 482,
+       "features": 221.2
+      },
+      {
+       "run": 519,
+       "features": 222.2
+      },
+      {
+       "run": 556,
+       "features": 222.6
+      },
+      {
+       "run": 593,
+       "features": 224.0
+      },
+      {
+       "run": 630,
+       "features": 225.4
+      },
+      {
+       "run": 667,
+       "features": 226.4
+      },
+      {
+       "run": 704,
+       "features": 227.6
+      },
+      {
+       "run": 741,
+       "features": 228.2
+      },
+      {
+       "run": 778,
+       "features": 229.0
+      },
+      {
+       "run": 815,
+       "features": 230.8
+      },
+      {
+       "run": 852,
+       "features": 231.6
+      },
+      {
+       "run": 889,
+       "features": 231.8
+      },
+      {
+       "run": 926,
+       "features": 232.2
+      },
+      {
+       "run": 963,
+       "features": 232.6
+      },
+      {
+       "run": 1000,
+       "features": 233.4
+      },
+      {
+       "run": 1037,
+       "features": 233.4
+      },
+      {
+       "run": 1074,
+       "features": 233.6
+      },
+      {
+       "run": 1111,
+       "features": 233.8
+      },
+      {
+       "run": 1148,
+       "features": 234.0
+      },
+      {
+       "run": 1185,
+       "features": 234.4
+      },
+      {
+       "run": 1222,
+       "features": 234.8
+      },
+      {
+       "run": 1259,
+       "features": 235.0
+      },
+      {
+       "run": 1296,
+       "features": 235.4
+      },
+      {
+       "run": 1333,
+       "features": 235.6
+      },
+      {
+       "run": 1370,
+       "features": 235.8
+      },
+      {
+       "run": 1407,
+       "features": 236.0
+      },
+      {
+       "run": 1444,
+       "features": 236.6
+      },
+      {
+       "run": 1481,
+       "features": 237.0
+      }
+     ],
+     "example": {
+      "seed": 1001319,
+      "schedule": [
+       {
+        "t": 656,
+        "f": "bounce",
+        "node": "n3",
+        "down": 150
+       },
+       {
+        "t": 1250,
+        "f": "skew",
+        "node": "n1",
+        "rate": 0.6667
+       },
+       {
+        "t": 1505,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 2107,
+        "f": "partition",
+        "groups": [
+         [
+          "n3",
+          "n4"
+         ],
+         [
+          "n0",
+          "n1",
+          "n2"
+         ]
+        ]
+       },
+       {
+        "t": 2699,
+        "f": "skew",
+        "node": "n2",
+        "rate": 0.6667
+       }
+      ],
+      "failure": "lease_overlap"
+     }
+    },
+    "swarm": {
+     "found": 0,
+     "runs_to_failure": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "median_runs": null,
+     "failures": [],
+     "wall_s": 199.3,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 38.6
+      },
+      {
+       "run": 38,
+       "features": 213.6
+      },
+      {
+       "run": 75,
+       "features": 234.8
+      },
+      {
+       "run": 112,
+       "features": 243.4
+      },
+      {
+       "run": 149,
+       "features": 247.4
+      },
+      {
+       "run": 186,
+       "features": 249.0
+      },
+      {
+       "run": 223,
+       "features": 249.8
+      },
+      {
+       "run": 260,
+       "features": 251.8
+      },
+      {
+       "run": 297,
+       "features": 252.6
+      },
+      {
+       "run": 334,
+       "features": 253.0
+      },
+      {
+       "run": 371,
+       "features": 253.2
+      },
+      {
+       "run": 408,
+       "features": 253.8
+      },
+      {
+       "run": 445,
+       "features": 254.0
+      },
+      {
+       "run": 482,
+       "features": 254.6
+      },
+      {
+       "run": 519,
+       "features": 254.8
+      },
+      {
+       "run": 556,
+       "features": 254.8
+      },
+      {
+       "run": 593,
+       "features": 255.4
+      },
+      {
+       "run": 630,
+       "features": 255.4
+      },
+      {
+       "run": 667,
+       "features": 255.4
+      },
+      {
+       "run": 704,
+       "features": 255.6
+      },
+      {
+       "run": 741,
+       "features": 255.6
+      },
+      {
+       "run": 778,
+       "features": 255.8
+      },
+      {
+       "run": 815,
+       "features": 255.8
+      },
+      {
+       "run": 852,
+       "features": 255.8
+      },
+      {
+       "run": 889,
+       "features": 255.8
+      },
+      {
+       "run": 926,
+       "features": 255.8
+      },
+      {
+       "run": 963,
+       "features": 256.0
+      },
+      {
+       "run": 1000,
+       "features": 256.0
+      },
+      {
+       "run": 1037,
+       "features": 256.0
+      },
+      {
+       "run": 1074,
+       "features": 256.0
+      },
+      {
+       "run": 1111,
+       "features": 256.0
+      },
+      {
+       "run": 1148,
+       "features": 256.0
+      },
+      {
+       "run": 1185,
+       "features": 256.0
+      },
+      {
+       "run": 1222,
+       "features": 256.0
+      },
+      {
+       "run": 1259,
+       "features": 256.0
+      },
+      {
+       "run": 1296,
+       "features": 256.0
+      },
+      {
+       "run": 1333,
+       "features": 256.4
+      },
+      {
+       "run": 1370,
+       "features": 256.4
+      },
+      {
+       "run": 1407,
+       "features": 256.4
+      },
+      {
+       "run": 1444,
+       "features": 256.4
+      },
+      {
+       "run": 1481,
+       "features": 256.4
+      }
+     ],
+     "example": null
+    },
+    "guided": {
+     "found": 1,
+     "runs_to_failure": [
+      72,
+      null,
+      null,
+      null,
+      null
+     ],
+     "median_runs": 72,
+     "failures": [
+      "lease_overlap"
+     ],
+     "wall_s": 148.6,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 41.6
+      },
+      {
+       "run": 38,
+       "features": 173.4
+      },
+      {
+       "run": 75,
+       "features": 204.6
+      },
+      {
+       "run": 112,
+       "features": 214.4
+      },
+      {
+       "run": 149,
+       "features": 221.8
+      },
+      {
+       "run": 186,
+       "features": 226.2
+      },
+      {
+       "run": 223,
+       "features": 231.0
+      },
+      {
+       "run": 260,
+       "features": 234.4
+      },
+      {
+       "run": 297,
+       "features": 236.6
+      },
+      {
+       "run": 334,
+       "features": 237.8
+      },
+      {
+       "run": 371,
+       "features": 238.8
+      },
+      {
+       "run": 408,
+       "features": 240.4
+      },
+      {
+       "run": 445,
+       "features": 241.0
+      },
+      {
+       "run": 482,
+       "features": 242.2
+      },
+      {
+       "run": 519,
+       "features": 243.0
+      },
+      {
+       "run": 556,
+       "features": 243.0
+      },
+      {
+       "run": 593,
+       "features": 243.4
+      },
+      {
+       "run": 630,
+       "features": 243.6
+      },
+      {
+       "run": 667,
+       "features": 244.0
+      },
+      {
+       "run": 704,
+       "features": 244.0
+      },
+      {
+       "run": 741,
+       "features": 244.2
+      },
+      {
+       "run": 778,
+       "features": 244.6
+      },
+      {
+       "run": 815,
+       "features": 244.6
+      },
+      {
+       "run": 852,
+       "features": 245.0
+      },
+      {
+       "run": 889,
+       "features": 245.0
+      },
+      {
+       "run": 926,
+       "features": 245.0
+      },
+      {
+       "run": 963,
+       "features": 245.2
+      },
+      {
+       "run": 1000,
+       "features": 245.6
+      },
+      {
+       "run": 1037,
+       "features": 245.8
+      },
+      {
+       "run": 1074,
+       "features": 246.0
+      },
+      {
+       "run": 1111,
+       "features": 246.2
+      },
+      {
+       "run": 1148,
+       "features": 246.4
+      },
+      {
+       "run": 1185,
+       "features": 246.4
+      },
+      {
+       "run": 1222,
+       "features": 246.4
+      },
+      {
+       "run": 1259,
+       "features": 246.4
+      },
+      {
+       "run": 1296,
+       "features": 246.4
+      },
+      {
+       "run": 1333,
+       "features": 246.4
+      },
+      {
+       "run": 1370,
+       "features": 246.6
+      },
+      {
+       "run": 1407,
+       "features": 246.6
+      },
+      {
+       "run": 1444,
+       "features": 246.8
+      },
+      {
+       "run": 1481,
+       "features": 246.8
+      }
+     ],
+     "example": {
+      "seed": 500063,
+      "schedule": [
+       {
+        "t": 488,
+        "f": "skew",
+        "node": "leader",
+        "rate": 0.6667
+       },
+       {
+        "t": 1394,
+        "f": "heal"
+       },
+       {
+        "t": 1835,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 2485,
+        "f": "crash",
+        "node": "leader"
+       },
+       {
+        "t": 2941,
+        "f": "isolate",
+        "node": "n1"
+       }
+      ],
+      "failure": "lease_overlap"
+     }
+    }
+   },
+   "config": {
+    "nodes": 5,
+    "duration_ms": 3000,
+    "reads": "lease",
+    "leader_noop": true
+   }
+  },
+  {
+   "bug": "readindex_no_noop",
+   "reads": "readindex",
+   "budget": 1500,
+   "trials": 5,
+   "strategies": {
+    "random": {
+     "found": 5,
+     "runs_to_failure": [
+      67,
+      5,
+      8,
+      83,
+      64
+     ],
+     "median_runs": 64,
+     "failures": [
+      "non_linearizable"
+     ],
+     "wall_s": 6.8,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 36.0
+      },
+      {
+       "run": 38,
+       "features": 132.4
+      },
+      {
+       "run": 75,
+       "features": 146.0
+      },
+      {
+       "run": 112,
+       "features": 146.0
+      },
+      {
+       "run": 149,
+       "features": 146.0
+      },
+      {
+       "run": 186,
+       "features": 146.0
+      },
+      {
+       "run": 223,
+       "features": 146.0
+      },
+      {
+       "run": 260,
+       "features": 146.0
+      },
+      {
+       "run": 297,
+       "features": 146.0
+      },
+      {
+       "run": 334,
+       "features": 146.0
+      },
+      {
+       "run": 371,
+       "features": 146.0
+      },
+      {
+       "run": 408,
+       "features": 146.0
+      },
+      {
+       "run": 445,
+       "features": 146.0
+      },
+      {
+       "run": 482,
+       "features": 146.0
+      },
+      {
+       "run": 519,
+       "features": 146.0
+      },
+      {
+       "run": 556,
+       "features": 146.0
+      },
+      {
+       "run": 593,
+       "features": 146.0
+      },
+      {
+       "run": 630,
+       "features": 146.0
+      },
+      {
+       "run": 667,
+       "features": 146.0
+      },
+      {
+       "run": 704,
+       "features": 146.0
+      },
+      {
+       "run": 741,
+       "features": 146.0
+      },
+      {
+       "run": 778,
+       "features": 146.0
+      },
+      {
+       "run": 815,
+       "features": 146.0
+      },
+      {
+       "run": 852,
+       "features": 146.0
+      },
+      {
+       "run": 889,
+       "features": 146.0
+      },
+      {
+       "run": 926,
+       "features": 146.0
+      },
+      {
+       "run": 963,
+       "features": 146.0
+      },
+      {
+       "run": 1000,
+       "features": 146.0
+      },
+      {
+       "run": 1037,
+       "features": 146.0
+      },
+      {
+       "run": 1074,
+       "features": 146.0
+      },
+      {
+       "run": 1111,
+       "features": 146.0
+      },
+      {
+       "run": 1148,
+       "features": 146.0
+      },
+      {
+       "run": 1185,
+       "features": 146.0
+      },
+      {
+       "run": 1222,
+       "features": 146.0
+      },
+      {
+       "run": 1259,
+       "features": 146.0
+      },
+      {
+       "run": 1296,
+       "features": 146.0
+      },
+      {
+       "run": 1333,
+       "features": 146.0
+      },
+      {
+       "run": 1370,
+       "features": 146.0
+      },
+      {
+       "run": 1407,
+       "features": 146.0
+      },
+      {
+       "run": 1444,
+       "features": 146.0
+      },
+      {
+       "run": 1481,
+       "features": 146.0
+      }
+     ],
+     "example": {
+      "seed": 66,
+      "schedule": [
+       {
+        "t": 420,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n4"
+         ],
+         [
+          "n0",
+          "n2",
+          "n3"
+         ]
+        ]
+       },
+       {
+        "t": 963,
+        "f": "bounce",
+        "node": "leader",
+        "down": 60
+       },
+       {
+        "t": 1270,
+        "f": "restart",
+        "node": "any"
+       },
+       {
+        "t": 1901,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 2442,
+        "f": "skew",
+        "node": "n1",
+        "rate": 0.6667
+       },
+       {
+        "t": 2745,
+        "f": "bridge",
+        "bridge": "n4",
+        "sides": [
+         [
+          "n0",
+          "n3"
+         ],
+         [
+          "n1",
+          "n2"
+         ]
+        ]
+       }
+      ],
+      "failure": "non_linearizable"
+     }
+    },
+    "swarm": {
+     "found": 5,
+     "runs_to_failure": [
+      38,
+      1,
+      22,
+      8,
+      48
+     ],
+     "median_runs": 22,
+     "failures": [
+      "non_linearizable"
+     ],
+     "wall_s": 3.1,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 38.6
+      },
+      {
+       "run": 38,
+       "features": 157.0
+      },
+      {
+       "run": 75,
+       "features": 159.6
+      },
+      {
+       "run": 112,
+       "features": 159.6
+      },
+      {
+       "run": 149,
+       "features": 159.6
+      },
+      {
+       "run": 186,
+       "features": 159.6
+      },
+      {
+       "run": 223,
+       "features": 159.6
+      },
+      {
+       "run": 260,
+       "features": 159.6
+      },
+      {
+       "run": 297,
+       "features": 159.6
+      },
+      {
+       "run": 334,
+       "features": 159.6
+      },
+      {
+       "run": 371,
+       "features": 159.6
+      },
+      {
+       "run": 408,
+       "features": 159.6
+      },
+      {
+       "run": 445,
+       "features": 159.6
+      },
+      {
+       "run": 482,
+       "features": 159.6
+      },
+      {
+       "run": 519,
+       "features": 159.6
+      },
+      {
+       "run": 556,
+       "features": 159.6
+      },
+      {
+       "run": 593,
+       "features": 159.6
+      },
+      {
+       "run": 630,
+       "features": 159.6
+      },
+      {
+       "run": 667,
+       "features": 159.6
+      },
+      {
+       "run": 704,
+       "features": 159.6
+      },
+      {
+       "run": 741,
+       "features": 159.6
+      },
+      {
+       "run": 778,
+       "features": 159.6
+      },
+      {
+       "run": 815,
+       "features": 159.6
+      },
+      {
+       "run": 852,
+       "features": 159.6
+      },
+      {
+       "run": 889,
+       "features": 159.6
+      },
+      {
+       "run": 926,
+       "features": 159.6
+      },
+      {
+       "run": 963,
+       "features": 159.6
+      },
+      {
+       "run": 1000,
+       "features": 159.6
+      },
+      {
+       "run": 1037,
+       "features": 159.6
+      },
+      {
+       "run": 1074,
+       "features": 159.6
+      },
+      {
+       "run": 1111,
+       "features": 159.6
+      },
+      {
+       "run": 1148,
+       "features": 159.6
+      },
+      {
+       "run": 1185,
+       "features": 159.6
+      },
+      {
+       "run": 1222,
+       "features": 159.6
+      },
+      {
+       "run": 1259,
+       "features": 159.6
+      },
+      {
+       "run": 1296,
+       "features": 159.6
+      },
+      {
+       "run": 1333,
+       "features": 159.6
+      },
+      {
+       "run": 1370,
+       "features": 159.6
+      },
+      {
+       "run": 1407,
+       "features": 159.6
+      },
+      {
+       "run": 1444,
+       "features": 159.6
+      },
+      {
+       "run": 1481,
+       "features": 159.6
+      }
+     ],
+     "example": {
+      "seed": 250037,
+      "schedule": [
+       {
+        "t": 163,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 411,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 633,
+        "f": "heal"
+       },
+       {
+        "t": 796,
+        "f": "skew",
+        "node": "leader",
+        "rate": 0.8
+       },
+       {
+        "t": 913,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 1055,
+        "f": "isolate",
+        "node": "n3"
+       },
+       {
+        "t": 1149,
+        "f": "isolate",
+        "node": "n3"
+       },
+       {
+        "t": 1350,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "vote_resp",
+        "down": 1
+       },
+       {
+        "t": 1511,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 1700,
+        "f": "heal"
+       },
+       {
+        "t": 1823,
+        "f": "heal"
+       },
+       {
+        "t": 1982,
+        "f": "isolate",
+        "node": "n3"
+       },
+       {
+        "t": 2080,
+        "f": "bounce",
+        "node": "n2",
+        "down": 150
+       },
+       {
+        "t": 2326,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 2535,
+        "f": "heal"
+       },
+       {
+        "t": 2653,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 2837,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 2997,
+        "f": "bounce",
+        "node": "n0",
+        "down": 5
+       }
+      ],
+      "failure": "non_linearizable"
+     }
+    },
+    "guided": {
+     "found": 5,
+     "runs_to_failure": [
+      2,
+      3,
+      106,
+      7,
+      41
+     ],
+     "median_runs": 7,
+     "failures": [
+      "non_linearizable"
+     ],
+     "wall_s": 4.8,
+     "coverage_curve": [
+      {
+       "run": 1,
+       "features": 39.2
+      },
+      {
+       "run": 38,
+       "features": 118.0
+      },
+      {
+       "run": 75,
+       "features": 122.2
+      },
+      {
+       "run": 112,
+       "features": 128.0
+      },
+      {
+       "run": 149,
+       "features": 128.0
+      },
+      {
+       "run": 186,
+       "features": 128.0
+      },
+      {
+       "run": 223,
+       "features": 128.0
+      },
+      {
+       "run": 260,
+       "features": 128.0
+      },
+      {
+       "run": 297,
+       "features": 128.0
+      },
+      {
+       "run": 334,
+       "features": 128.0
+      },
+      {
+       "run": 371,
+       "features": 128.0
+      },
+      {
+       "run": 408,
+       "features": 128.0
+      },
+      {
+       "run": 445,
+       "features": 128.0
+      },
+      {
+       "run": 482,
+       "features": 128.0
+      },
+      {
+       "run": 519,
+       "features": 128.0
+      },
+      {
+       "run": 556,
+       "features": 128.0
+      },
+      {
+       "run": 593,
+       "features": 128.0
+      },
+      {
+       "run": 630,
+       "features": 128.0
+      },
+      {
+       "run": 667,
+       "features": 128.0
+      },
+      {
+       "run": 704,
+       "features": 128.0
+      },
+      {
+       "run": 741,
+       "features": 128.0
+      },
+      {
+       "run": 778,
+       "features": 128.0
+      },
+      {
+       "run": 815,
+       "features": 128.0
+      },
+      {
+       "run": 852,
+       "features": 128.0
+      },
+      {
+       "run": 889,
+       "features": 128.0
+      },
+      {
+       "run": 926,
+       "features": 128.0
+      },
+      {
+       "run": 963,
+       "features": 128.0
+      },
+      {
+       "run": 1000,
+       "features": 128.0
+      },
+      {
+       "run": 1037,
+       "features": 128.0
+      },
+      {
+       "run": 1074,
+       "features": 128.0
+      },
+      {
+       "run": 1111,
+       "features": 128.0
+      },
+      {
+       "run": 1148,
+       "features": 128.0
+      },
+      {
+       "run": 1185,
+       "features": 128.0
+      },
+      {
+       "run": 1222,
+       "features": 128.0
+      },
+      {
+       "run": 1259,
+       "features": 128.0
+      },
+      {
+       "run": 1296,
+       "features": 128.0
+      },
+      {
+       "run": 1333,
+       "features": 128.0
+      },
+      {
+       "run": 1370,
+       "features": 128.0
+      },
+      {
+       "run": 1407,
+       "features": 128.0
+      },
+      {
+       "run": 1444,
+       "features": 128.0
+      },
+      {
+       "run": 1481,
+       "features": 128.0
+      }
+     ],
+     "example": {
+      "seed": 500001,
+      "schedule": [
+       {
+        "t": 72,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n1",
+          "n3"
+         ],
+         [
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 169,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 256,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "client_resp",
+        "down": 5
+       },
+       {
+        "t": 367,
+        "f": "crash_on",
+        "node": "n0",
+        "msg": "vote_req",
+        "down": 20
+       },
+       {
+        "t": 408,
+        "f": "partition",
+        "groups": [
+         [
+          "n2",
+          "n3"
+         ],
+         [
+          "n0",
+          "n1",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 485,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 572,
+        "f": "bounce",
+        "node": "n2",
+        "down": 150
+       },
+       {
+        "t": 649,
+        "f": "crash_on",
+        "node": "n3",
+        "msg": "client_resp",
+        "down": 150
+       },
+       {
+        "t": 754,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n3"
+         ],
+         [
+          "n0",
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 819,
+        "f": "skew",
+        "node": "n1",
+        "rate": 0.8
+       },
+       {
+        "t": 869,
+        "f": "isolate",
+        "node": "n3"
+       },
+       {
+        "t": 949,
+        "f": "isolate",
+        "node": "n1"
+       },
+       {
+        "t": 990,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 1041,
+        "f": "partition",
+        "groups": [
+         [
+          "n2",
+          "n4"
+         ],
+         [
+          "n0",
+          "n1",
+          "n3"
+         ]
+        ]
+       },
+       {
+        "t": 1109,
+        "f": "partition",
+        "groups": [
+         [
+          "n4"
+         ],
+         [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+         ]
+        ]
+       },
+       {
+        "t": 1142,
+        "f": "crash_on",
+        "node": "n2",
+        "msg": "append_resp",
+        "down": 20
+       },
+       {
+        "t": 1213,
+        "f": "bounce",
+        "node": "leader",
+        "down": 150
+       },
+       {
+        "t": 1257,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 1294,
+        "f": "crash_on",
+        "node": "n3",
+        "msg": "snapshot",
+        "down": 20
+       },
+       {
+        "t": 1370,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 1471,
+        "f": "skew",
+        "node": "leader",
+        "rate": 1.0
+       },
+       {
+        "t": 1570,
+        "f": "crash_on",
+        "node": "n2",
+        "msg": "vote_req",
+        "down": 20
+       },
+       {
+        "t": 1627,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 1697,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+         ],
+         [
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 1769,
+        "f": "bounce",
+        "node": "leader",
+        "down": 400
+       },
+       {
+        "t": 1810,
+        "f": "partition",
+        "groups": [
+         [
+          "n0",
+          "n1",
+          "n2",
+          "n3"
+         ],
+         [
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 1894,
+        "f": "bounce",
+        "node": "leader",
+        "down": 20
+       },
+       {
+        "t": 1941,
+        "f": "partition",
+        "groups": [
+         [
+          "n3",
+          "n4"
+         ],
+         [
+          "n0",
+          "n1",
+          "n2"
+         ]
+        ]
+       },
+       {
+        "t": 2015,
+        "f": "isolate",
+        "node": "leader"
+       },
+       {
+        "t": 2061,
+        "f": "bounce",
+        "node": "n0",
+        "down": 60
+       },
+       {
+        "t": 2099,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "vote_req",
+        "down": 5
+       },
+       {
+        "t": 2169,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n3"
+         ],
+         [
+          "n0",
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 2201,
+        "f": "crash_on",
+        "node": "leader",
+        "msg": "append",
+        "down": 1
+       },
+       {
+        "t": 2231,
+        "f": "bounce",
+        "node": "n3",
+        "down": 150
+       },
+       {
+        "t": 2276,
+        "f": "crash_on",
+        "node": "n4",
+        "msg": "snapshot",
+        "down": 150
+       },
+       {
+        "t": 2363,
+        "f": "skew",
+        "node": "n2",
+        "rate": 1.25
+       },
+       {
+        "t": 2413,
+        "f": "crash_on",
+        "node": "n1",
+        "msg": "append_resp",
+        "down": 5
+       },
+       {
+        "t": 2511,
+        "f": "bounce",
+        "node": "n2",
+        "down": 5
+       },
+       {
+        "t": 2593,
+        "f": "partition",
+        "groups": [
+         [
+          "n1"
+         ],
+         [
+          "n0",
+          "n2",
+          "n3",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 2637,
+        "f": "isolate",
+        "node": "n2"
+       },
+       {
+        "t": 2756,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 2821,
+        "f": "partition",
+        "groups": [
+         [
+          "n1",
+          "n3"
+         ],
+         [
+          "n0",
+          "n2",
+          "n4"
+         ]
+        ]
+       },
+       {
+        "t": 2913,
+        "f": "isolate",
+        "node": "n4"
+       },
+       {
+        "t": 2956,
+        "f": "bounce",
+        "node": "n3",
+        "down": 400
+       }
+      ],
+      "failure": "non_linearizable"
+     }
+    }
+   },
+   "config": {
+    "nodes": 5,
+    "duration_ms": 3000,
+    "reads": "readindex",
+    "leader_noop": true
+   }
+  }
+ ],
+ "shrinks": [
+  {
+   "bug": "stale_reads",
+   "ok": true,
+   "seed": 500001,
+   "failure": "non_linearizable",
+   "runs": 57,
+   "before": {
+    "faults": 44,
+    "ops": 60,
+    "duration_ms": 3000,
+    "clients": 4
+   },
+   "after": {
+    "faults": 6,
+    "ops": 93,
+    "duration_ms": 3000,
+    "clients": 3
+   },
+   "schedule": [
+    {
+     "t": 1370,
+     "f": "isolate",
+     "node": "leader"
+    },
+    {
+     "t": 1627,
+     "f": "isolate",
+     "node": "n4"
+    },
+    {
+     "t": 1941,
+     "f": "partition",
+     "groups": [
+      [
+       "n3",
+       "n4"
+      ],
+      [
+       "n0",
+       "n1",
+       "n2"
+      ]
+     ]
+    },
+    {
+     "t": 2015,
+     "f": "isolate",
+     "node": "leader"
+    },
+    {
+     "t": 2061,
+     "f": "bounce",
+     "node": "n0",
+     "down": 60
+    },
+    {
+     "t": 2169,
+     "f": "partition",
+     "groups": [
+      [
+       "n1",
+       "n3"
+      ],
+      [
+       "n0",
+       "n2",
+       "n4"
+      ]
+     ]
+    }
+   ],
+   "config": {
+    "duration_ms": 3000,
+    "clients": 3
+   },
+   "config_full": {
+    "nodes": 5,
+    "clients": 3,
+    "duration_ms": 3000,
+    "settle_ms": 1000,
+    "latency_ms": [
+     2,
+     20
+    ],
+    "drop_p": 0.02,
+    "dup_p": 0.01,
+    "election_ms": [
+     150,
+     300
+    ],
+    "heartbeat_ms": 50,
+    "client_timeout_ms": 400,
+    "client_retry_ms": 100,
+    "keys": [
+     "x",
+     "y"
+    ],
+    "reads": "readindex",
+    "max_drift": 0.5,
+    "snapshot_every": 64,
+    "leader_noop": true,
+    "nemesis": true,
+    "nemesis_every_ms": [
+     250,
+     700
+    ],
+    "skew": true,
+    "bug": "stale_reads",
+    "max_trace_msgs": 8000
+   }
+  },
+  {
+   "bug": "forget_vote",
+   "ok": true,
+   "seed": 499511131,
+   "failure": "double_vote",
+   "runs": 21,
+   "before": {
+    "faults": 15,
+    "ops": 120,
+    "duration_ms": 3000,
+    "clients": 4
+   },
+   "after": {
+    "faults": 3,
+    "ops": 26,
+    "duration_ms": 1250,
+    "clients": 2
+   },
+   "schedule": [
+    {
+     "t": 867,
+     "f": "crash_on",
+     "node": "n0",
+     "msg": "vote_resp",
+     "down": 1
+    },
+    {
+     "t": 971,
+     "f": "bounce",
+     "node": "leader",
+     "down": 400
+    },
+    {
+     "t": 1123,
+     "f": "restart",
+     "node": "any"
+    }
+   ],
+   "config": {
+    "duration_ms": 1250,
+    "clients": 2
+   },
+   "config_full": {
+    "nodes": 5,
+    "clients": 2,
+    "duration_ms": 1250,
+    "settle_ms": 1000,
+    "latency_ms": [
+     2,
+     20
+    ],
+    "drop_p": 0.02,
+    "dup_p": 0.01,
+    "election_ms": [
+     150,
+     300
+    ],
+    "heartbeat_ms": 50,
+    "client_timeout_ms": 400,
+    "client_retry_ms": 100,
+    "keys": [
+     "x",
+     "y"
+    ],
+    "reads": "readindex",
+    "max_drift": 0.5,
+    "snapshot_every": 64,
+    "leader_noop": true,
+    "nemesis": true,
+    "nemesis_every_ms": [
+     250,
+     700
+    ],
+    "skew": true,
+    "bug": "forget_vote",
+    "max_trace_msgs": 8000
+   }
+  },
+  {
+   "bug": "lease_no_margin",
+   "ok": true,
+   "seed": 500063,
+   "failure": "lease_overlap",
+   "runs": 18,
+   "before": {
+    "faults": 5,
+    "ops": 150,
+    "duration_ms": 3000,
+    "clients": 4
+   },
+   "after": {
+    "faults": 2,
+    "ops": 114,
+    "duration_ms": 2000,
+    "clients": 4
+   },
+   "schedule": [
+    {
+     "t": 488,
+     "f": "skew",
+     "node": "leader",
+     "rate": 0.6667
+    },
+    {
+     "t": 1835,
+     "f": "isolate",
+     "node": "n1"
+    }
+   ],
+   "config": {
+    "duration_ms": 2000,
+    "clients": 4
+   },
+   "config_full": {
+    "nodes": 5,
+    "clients": 4,
+    "duration_ms": 2000,
+    "settle_ms": 1000,
+    "latency_ms": [
+     2,
+     20
+    ],
+    "drop_p": 0.02,
+    "dup_p": 0.01,
+    "election_ms": [
+     150,
+     300
+    ],
+    "heartbeat_ms": 50,
+    "client_timeout_ms": 400,
+    "client_retry_ms": 100,
+    "keys": [
+     "x",
+     "y"
+    ],
+    "reads": "lease",
+    "max_drift": 0.5,
+    "snapshot_every": 64,
+    "leader_noop": true,
+    "nemesis": true,
+    "nemesis_every_ms": [
+     250,
+     700
+    ],
+    "skew": true,
+    "bug": "lease_no_margin",
+    "max_trace_msgs": 8000
+   }
+  },
+  {
+   "bug": "readindex_no_noop",
+   "ok": true,
+   "seed": 500001,
+   "failure": "non_linearizable",
+   "runs": 63,
+   "before": {
+    "faults": 44,
+    "ops": 66,
+    "duration_ms": 3000,
+    "clients": 4
+   },
+   "after": {
+    "faults": 6,
+    "ops": 34,
+    "duration_ms": 3000,
+    "clients": 1
+   },
+   "schedule": [
+    {
+     "t": 869,
+     "f": "isolate",
+     "node": "n3"
+    },
+    {
+     "t": 949,
+     "f": "isolate",
+     "node": "n1"
+    },
+    {
+     "t": 1697,
+     "f": "partition",
+     "groups": [
+      [
+       "n0",
+       "n1",
+       "n2",
+       "n3"
+      ],
+      [
+       "n4"
+      ]
+     ]
+    },
+    {
+     "t": 1894,
+     "f": "bounce",
+     "node": "leader",
+     "down": 20
+    },
+    {
+     "t": 2169,
+     "f": "partition",
+     "groups": [
+      [
+       "n1",
+       "n3"
+      ],
+      [
+       "n0",
+       "n2",
+       "n4"
+      ]
+     ]
+    },
+    {
+     "t": 2201,
+     "f": "crash_on",
+     "node": "leader",
+     "msg": "append",
+     "down": 1
+    }
+   ],
+   "config": {
+    "duration_ms": 3000,
+    "clients": 1
+   },
+   "config_full": {
+    "nodes": 5,
+    "clients": 1,
+    "duration_ms": 3000,
+    "settle_ms": 1000,
+    "latency_ms": [
+     2,
+     20
+    ],
+    "drop_p": 0.02,
+    "dup_p": 0.01,
+    "election_ms": [
+     150,
+     300
+    ],
+    "heartbeat_ms": 50,
+    "client_timeout_ms": 400,
+    "client_retry_ms": 100,
+    "keys": [
+     "x",
+     "y"
+    ],
+    "reads": "readindex",
+    "max_drift": 0.5,
+    "snapshot_every": 64,
+    "leader_noop": true,
+    "nemesis": true,
+    "nemesis_every_ms": [
+     250,
+     700
+    ],
+    "skew": true,
+    "bug": "readindex_no_noop",
+    "max_trace_msgs": 8000
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "figure8",
+   "bug": true,
+   "safe": false,
+   "failure": "leader_completeness",
+   "violations": [
+    "committed_truncated",
+    "leader_completeness",
+    "state_machine_safety"
+   ],
+   "steps": [
+    {
+     "t": 500,
+     "step": "isolate leader",
+     "node": "n1",
+     "term": 1
+    },
+    {
+     "t": 750,
+     "step": "crash",
+     "node": "n1"
+    },
+    {
+     "t": 943,
+     "step": "isolate new leader",
+     "node": "n0",
+     "term": 3
+    },
+    {
+     "t": 1411,
+     "step": "crash",
+     "node": "n0"
+    },
+    {
+     "t": 1411,
+     "step": "restart",
+     "node": "n1"
+    },
+    {
+     "t": 1655,
+     "step": "leader again",
+     "node": "n1",
+     "term": 6
+    },
+    {
+     "t": 1698,
+     "step": "old-term entries committed"
+    },
+    {
+     "t": 1698,
+     "step": "crash",
+     "node": "n1"
+    },
+    {
+     "t": 1698,
+     "step": "restart",
+     "node": "n0"
+    },
+    {
+     "t": 2115,
+     "step": "leader again",
+     "node": "n0",
+     "term": 8
+    }
+   ]
+  },
+  {
+   "name": "figure8",
+   "bug": false,
+   "safe": true,
+   "failure": null,
+   "violations": [],
+   "steps": [
+    {
+     "t": 500,
+     "step": "isolate leader",
+     "node": "n1",
+     "term": 1
+    },
+    {
+     "t": 750,
+     "step": "crash",
+     "node": "n1"
+    },
+    {
+     "t": 943,
+     "step": "isolate new leader",
+     "node": "n0",
+     "term": 3
+    },
+    {
+     "t": 1411,
+     "step": "crash",
+     "node": "n0"
+    },
+    {
+     "t": 1411,
+     "step": "restart",
+     "node": "n1"
+    },
+    {
+     "t": 1655,
+     "step": "leader again",
+     "node": "n1",
+     "term": 6
+    },
+    {
+     "t": 1955,
+     "step": "old-term entries not committed (Figure 8 rule)"
+    },
+    {
+     "t": 1955,
+     "step": "crash",
+     "node": "n1"
+    },
+    {
+     "t": 1955,
+     "step": "restart",
+     "node": "n0"
+    },
+    {
+     "t": 2432,
+     "step": "leader again",
+     "node": "n0",
+     "term": 9
+    }
+   ]
+  }
+ ],
+ "wall_s": 1657.2
+}

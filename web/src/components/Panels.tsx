@@ -53,7 +53,7 @@ export function Verdict({ run }: { run: RunResult }) {
             {run.safe ? "Linearizable. All Raft invariants held." : [nonLin && "Non-linearizable history", n > 0 && `${n} invariant violation${n > 1 ? "s" : ""}`].filter(Boolean).join(" · ")}
           </div>
           <div className="text-xs text-muted-foreground">
-            seed <span className="font-mono text-foreground">{run.seed}</span> · {run.config.nodes} nodes · bug <span className="font-mono">{run.config.bug ?? "none"}</span> · same seed replays the exact execution
+            seed <span className="font-mono text-foreground">{run.seed}</span> · {run.config.nodes} nodes · {run.config.reads} reads · bug <span className="font-mono">{run.config.bug ?? "none"}</span>{run.failure && <> · first failure <span className="font-mono text-bad">{run.failure}</span></>}
           </div>
         </div>
       </motion.div>
@@ -177,7 +177,7 @@ export function KeyTable({ run }: { run: RunResult }) {
 }
 
 // --------------------------------------------------------------- invariants
-const INVARIANTS = ["election safety", "log matching", "state-machine safety"]
+const INVARIANTS = ["election safety", "leader completeness", "state-machine safety", "committed entries never truncated"]
 export function Invariants({ run }: { run: RunResult }) {
   if (!run.violations.length)
     return (
