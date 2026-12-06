@@ -1,0 +1,14 @@
+[project]
+name = "quorum-sim"
+version = "0.1.0"
+description = "Raft consensus with deterministic simulation testing and a linearizability checker"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ui = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
