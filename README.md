@@ -15,7 +15,7 @@ Most Raft student projects stop at "leader election works". Quorum asks a harder
 | Nemesis + workload | Random partitions, leader isolation, minority crashes; clients do read/write/CAS and record timed-out ops as *indeterminate* | `quorum/workload.py` |
 | Linearizability checker | Wing–Gong / Lowe backtracking with memoisation (Porcupine-style), P-compositional per-key split | `quorum/checker.py` |
 | Online invariants | Election Safety, State Machine Safety checked at the moment they could break | `raft.py` |
-| UI | Swimlane timeline of roles, terms, crashes and partitions, plus the client history with the operations the checker blames | `ui/index.html` |
+| Console | React app: swimlane timeline of roles, terms, crashes and partitions; client history with the operations the checker blames; seed hunting, a bug-mode sweep and a ⌘K palette | `web/` |
 
 ### Injected-bug mode: proving the harness works
 A checker that never fails proves nothing. Quorum has three deliberately injectable bugs so you can show it catching each one:
@@ -34,8 +34,29 @@ pip install -e ".[ui,dev]"
 pytest -q
 python -m quorum.run --seed 7
 python -m quorum.run --sweep 500 --bug stale_reads
+cd web && npm ci && npm run build && cd ..   # React console (a single-file fallback UI ships in ui/)
 uvicorn server:app --reload            # http://localhost:8000
 ```
+
+Dev mode: `uvicorn server:app --port 8000` plus `cd web && npm run dev` (Vite proxies `/api`).
+
+![Quorum console: a stale_reads seed, with the deposed leader's minority partition and the reads the checker blames](docs/console.png)
+
+## Console stack
+
+| Concern | Library |
+|---|---|
+| App | React 19, TypeScript, Vite |
+| Styling and components | Tailwind CSS v4, shadcn/ui (Base UI primitives), lucide icons |
+| Data fetching and caching | TanStack Query (every seed is cached, so hunting and stepping back are instant) |
+| Swimlane timelines | visx (scales, axes, tooltips, responsive sizing) |
+| Charts | Recharts (bug sweep, message-rate sparkline) |
+| Tables | TanStack Table (per-key linearizability with expandable blame) |
+| Command palette | cmdk (⌘K) |
+| Motion | Motion (verdict transitions) |
+| Toasts | sonner |
+
+The console is a static build served by `server.py` with an SPA fallback. The API is unchanged, and if `web/dist` is missing the server falls back to `ui/index.html`.
 
 ## Architecture
 ```

@@ -9,3 +9,6 @@ venv/
 zoo/
 results/*.json
 !results/.gitkeep
+web/node_modules/
+web/dist/
+*.tsbuildinfo
