@@ -163,3 +163,5 @@ Dev mode: `uvicorn server:app --port 8000` plus `cd web && npm run dev` (Vite pr
 - Built **Quorum**, a Raft implementation (snapshots, ReadIndex, clock-drift-bounded leader leases) with **FoundationDB-style deterministic simulation**: split RNG streams, per-node drifting clocks, and fault schedules as replayable data. A **Porcupine-style linearizability checker** and ghost-state invariants judge each run.
 - Injected 5 real Raft bugs and measured detection. Correct Raft had **0 false positives in 900 runs**. Swarm and coverage-guided search over fault schedules (AFL-style corpus, AFLFast power schedule, lease-slack distance feedback) found bugs **7–9× faster than random search** on the harder cases. The Figure 8 bug was reproduced by a reactive scripted scenario.
 - Added **delta-debugging shrinking** that cut failing fault schedules by **84%** (108 → 17 faults across 4 bugs), and a React console that replays any failure bit-for-bit and shows the reads the checker blames.
+
+_Last reviewed: 2026-12-08_
